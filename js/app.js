@@ -563,12 +563,24 @@ async function buildOutfit() {
 }
 
 // ---------- AJUSTES ----------
+// Aspecto: claro (por defecto), oscuro o el del móvil. Se guarda en localStorage para aplicarlo antes de pintar.
+const theme = () => localStorage.getItem('edna-theme') || 'claro';
+function setTheme(t) {
+  localStorage.setItem('edna-theme', t);
+  document.documentElement.dataset.theme = t;
+  const dark = t === 'oscuro' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#000000' : '#ffffff';
+}
+setTheme(theme());
+
 function viewAjustes(v) {
   const s = state.settings;
   const sens = [[-1, 'Calurosa'], [0, 'Normal'], [1, 'Friolera'], [2, 'Muy friolera']];
   v.innerHTML = `<h2>Ajustes</h2>
     <label class="f">¿Cómo sientes la temperatura?</label>
     <div class="scale">${sens.map(([k, n]) => `<button class="${s.sensitivity === k ? 'on' : ''}" data-s="${k}">${n}</button>`).join('')}</div>
+    <label class="f">Aspecto</label>
+    <div class="scale">${[['claro', 'Claro'], ['oscuro', 'Oscuro'], ['auto', 'Como el móvil']].map(([k, n]) => `<button class="${theme() === k ? 'on' : ''}" data-th="${k}">${n}</button>`).join('')}</div>
     <div class="switch" style="margin-top:10px"><span>Priorizar comodidad en las propuestas</span><input type="checkbox" id="cf" ${s.comfortFirst ? 'checked' : ''}></div>
     <div class="switch"><span>Quitar el fondo automáticamente</span><input type="checkbox" id="ab" ${s.autoBg ? 'checked' : ''}></div>
     <div class="switch"><span>Ciudad: <b>${esc(s.location?.name || '—')}</b></span><button class="ghost small" id="city">Cambiar</button></div>
@@ -580,6 +592,7 @@ function viewAjustes(v) {
     <p class="mute" style="font-size:13px"><b>iPhone:</b> abre en Safari → botón Compartir → «Añadir a pantalla de inicio».<br><b>Android:</b> abre en Chrome → menú ⋮ → «Instalar aplicación».</p>
     <p class="mute" style="font-size:12px;margin-top:30px">Edna Moda · tiempo de Open-Meteo · recorte con IA en el dispositivo</p>`;
   $$('[data-s]', v).forEach((b) => (b.onclick = async () => { s.sensitivity = +b.dataset.s; await saveSettings(); makeSuggestions(); render(); }));
+  $$('[data-th]', v).forEach((b) => (b.onclick = () => { setTheme(b.dataset.th); render(); }));
   $('#cf', v).onchange = async (e) => { s.comfortFirst = e.target.checked; await saveSettings(); makeSuggestions(); };
   $('#ab', v).onchange = async (e) => { s.autoBg = e.target.checked; await saveSettings(); };
   $('#city', v).onclick = cityPicker;

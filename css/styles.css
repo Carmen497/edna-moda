@@ -6,8 +6,9 @@
   --serif: "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
   --sans: -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
 }
+:root[data-theme="oscuro"] { --bg: #000; --fg: #fff; --mute: #9a9a9a; --line: #262626; --soft: #111; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #000; --fg: #fff; --mute: #9a9a9a; --line: #262626; --soft: #111; }
+  :root[data-theme="auto"] { --bg: #000; --fg: #fff; --mute: #9a9a9a; --line: #262626; --soft: #111; }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 var(--sans); }
