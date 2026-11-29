@@ -1,3 +1,5 @@
+[hidden] { display: none !important; }
+#nl-badge-frame { display: none !important; }
 :root {
   --bg: #fff; --fg: #000; --mute: #6b6b6b; --line: #e3e3e3; --soft: #f4f4f4;
   --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
