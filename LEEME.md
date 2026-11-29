@@ -21,9 +21,11 @@ npx http-server -p 5181
 Abre http://localhost:5181
 
 ## Ponerla en el móvil
-La app se publica con **GitHub Pages**: cada cambio que se sube a GitHub se publica solo en 1-2 minutos, y la app del móvil se actualiza al abrirla con conexión.
+La app está en **https://edna-moda.netlify.app**. Netlify está conectado al repositorio de GitHub: cada cambio que se sube se publica solo en 1-2 minutos, y la app del móvil se actualiza al abrirla con conexión.
 
-Abre el enlace de GitHub Pages en el móvil:
+(No se usa GitHub Pages porque en carmen497.github.io está la app Rincón, que se queda con todos los enlaces de esa dirección.)
+
+Abre el enlace en el móvil:
 - **Android** (Chrome): menú ⋮ → «Instalar aplicación» (o «Añadir a pantalla de inicio»).
 - **iPhone** (Safari): Compartir → «Añadir a pantalla de inicio».
 

@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin conexión y guarda en caché los modelos de IA.
-const VERSION = 'edna-v3';
+const VERSION = 'edna-v4';
 const APP = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'js/db.js', 'js/images.js', 'js/weather.js', 'js/suggest.js', 'js/tryon.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const CDN = /cdn\.jsdelivr\.net|staticimgly\.com|storage\.googleapis\.com\/mediapipe-models/;
 
